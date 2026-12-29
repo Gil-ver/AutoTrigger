@@ -1,0 +1,7 @@
+# AutoTrigger 运行依赖（Windows x64 / Python 3.13）
+pywebview==6.2.1
+pywin32==312
+pythonnet==3.1.0
+pynput==1.8.2
+json5==0.15.0
+Pillow==12.3.0

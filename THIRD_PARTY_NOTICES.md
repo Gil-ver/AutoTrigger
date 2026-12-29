@@ -1,10 +1,10 @@
 # 第三方组件声明 / Third-Party Notices
 
-AutoTrigger 的发布版本（`AutoTrigger.exe`）由 Python 编写并经由 PyInstaller
-打包为一个独立的可执行文件，其中包含了以下第三方开源组件。
+AutoTrigger 的发布版本（`AutoTrigger.exe` 与 `AutoTriggerCLI.exe`）由 Python 编写并经由
+PyInstaller 打包，其中包含了以下第三方开源组件。
 
-本软件自身为专有软件（见 [`LICENSE`](LICENSE)），但**下列第三方组件仍受
-其各自许可证约束**，其版权归各自作者所有。此处按其许可证要求作出声明。
+本软件自身以 GNU General Public License v3.0（GPL-3.0，见 [`LICENSE`](LICENSE)）发布；
+**下列第三方组件仍受其各自许可证约束**，其版权归各自作者所有。此处按其许可证要求作出声明。
 
 ---
 
@@ -23,13 +23,12 @@ AutoTrigger 的发布版本（`AutoTrigger.exe`）由 Python 编写并经由 PyI
 > 未将其代码并入本软件自有代码。
 >
 > 由于本软件以 PyInstaller 打包为单一可执行文件分发，为保障 LGPL-3.0
-> 所要求的「可替换性」，作者在此声明：
+> 所要求的「可替换性」：
 >
 > 1. pynput 的**完整源码**可通过上述项目主页公开获取（版本 1.8.2），
 >    用户亦可自行修改该库；
-> 2. 用户可通过获取本软件的构建脚本（PyInstaller `.spec` 文件）与
->    自行修改后的 pynput 源码，**重新打包生成本软件的可执行文件**；
-> 3. 如需上述构建脚本，请通过下方联系方式索取，作者将免费提供。
+> 2. 本软件的构建脚本（PyInstaller `.spec` 文件）、源码与构建说明已在本仓库公开，
+>    用户可将自行修改后的 pynput 源码与构建脚本一起**重新打包生成本软件的可执行文件**。
 
 ---
 
@@ -65,7 +64,7 @@ AutoTrigger 的发布版本（`AutoTrigger.exe`）由 Python 编写并经由 PyI
 
 ## 5. json5
 
-- **用途**：解析项目配置文件 `project.json5`
+- **用途**：解析设置文件 `settings.json` 与旧版项目配置（json5 格式）
 - **版本**：0.15.0
 - **许可证**：Apache License 2.0
 - **版权**：Copyright (c) 2014-2025 Dirk Pranke
@@ -144,8 +143,8 @@ AutoTrigger 的发布版本（`AutoTrigger.exe`）由 Python 编写并经由 PyI
 > **关于 GPL 的说明**
 >
 > PyInstaller 的 GPL-2.0 许可证包含 **Bootloader Exception** 条款，
-> 明确允许使用其打包**闭源 / 专有软件**，且不要求此类软件以 GPL 授权。
-> 本软件据此条款使用 PyInstaller 作为构建工具，不构成对 GPL 的违反。
+> 允许使用其打包各类软件（包括闭源或 GPL 软件），不要求打包产物采用 GPL。
+> AutoTrigger 自身以 GPL-3.0 发布，PyInstaller 仅作为构建工具使用。
 
 ---
 
@@ -161,10 +160,10 @@ AutoTrigger 的发布版本（`AutoTrigger.exe`）由 Python 编写并经由 PyI
 
 ## 联系方式
 
-如对上述第三方组件的使用方式有任何疑问，或需要获取构建脚本：
+如对上述第三方组件的使用方式有任何疑问：
 
-**GitHub**: https://github.com/Gil-ver
+**GitHub**: https://github.com/Gil-ver/AutoTrigger
 
 ---
 
-_最后更新：2026-10-01_
+_最后更新：2026-12-29_

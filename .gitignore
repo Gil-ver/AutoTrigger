@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+
+# 本地运行数据（绝不提交）
+projects/
+logs/
+settings.json
+control.json
+.trash/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

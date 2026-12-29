@@ -4,6 +4,10 @@
 
 <h1 align="center">AutoTrigger</h1>
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
+</p>
+
 **节点式自动点击工具 · 可视化流程编排 · 跨分辨率脚本分享**
 
 录制的脚本以流程节点形式呈现于画布，每个鼠标动作都附带录制时点击位置的截图。  
@@ -13,21 +17,24 @@
 
 ## 目录
 
+- [免责声明](#免责声明)
 - [系统要求](#系统要求)
 - [安装与运行](#安装与运行)
 - [快速上手](#快速上手)
 - [杀毒软件误报说明](#杀毒软件误报说明)
 - [主要功能](#主要功能)
+- [快捷键](#快捷键)
 - [方案分享](#方案分享)
 - [数据与配置](#数据与配置)
 - [常见问题](#常见问题)
 - [版本历史](#版本历史)
+- [源码与构建](#源码与构建)
 - [许可与第三方组件](#许可与第三方组件)
 - [反馈](#反馈)
 
 ---
 
-## ⚠️ 免责声明
+## 免责声明
 
 > **使用本软件前请务必阅读。**
 
@@ -218,6 +225,23 @@ Windows 11 和较新的 Windows 10 通常已内置，无需手动安装。
 </details>
 
 <details>
+<summary><b>独占全屏 / 远程桌面能用吗？</b></summary>
+
+- 目标程序建议用**窗口化或无边框窗口**；独占全屏可能拦截鼠标/键盘注入（点不准、没反应）。
+- 通过 RDP 远程桌面运行时，截图可能黑屏或坐标异常；建议在本机直接运行。
+</details>
+
+<details>
+<summary><b>命令行控制（AutoTriggerCLI.exe）安全吗？</b></summary>
+
+默认关闭，只有你在设置里开启「允许外部程序控制（CLI 服务）」后才会启动；
+只监听本机 `127.0.0.1`，每次启动生成随机令牌（`control.json`）。它只能查看当前项目、
+运行已录制的功能、起停间隔，以及给下一轮临时增加重复点击/等待；**不能**修改坐标、
+编辑节点或执行任意代码。同一 Windows 用户下的其他本机程序理论上可以读取令牌并触发
+已有功能，不需要时关掉开关即可。
+</details>
+
+<details>
 <summary><b>会被游戏检测封号吗？</b></summary>
 
 **有这个风险，且无法保证安全。** 本软件已做了拟人化处理
@@ -231,6 +255,8 @@ Windows 11 和较新的 Windows 10 通常已内置，无需手动安装。
 ## 版本历史
 
 ### v1.1.0 — 2026-12-29
+
+本版本起以 **GPL-3.0** 开源，完整源码在本仓库。
 
 - 新增 `AutoTriggerCLI.exe` 与本机控制口（可选、默认关闭）：查看状态/功能/节点，
   运行功能、起停间隔、暂停/继续，给下一轮临时增加重复点击/等待；
@@ -260,12 +286,35 @@ Windows 11 和较新的 Windows 10 通常已内置，无需手动安装。
 
 ---
 
+## 源码与构建
+
+本仓库包含完整源码（Python 3.13 / pywebview / PyInstaller），以 GPL-3.0 开源。
+
+- 环境：Windows 10 1809+ x64、Python 3.13 x64、WebView2 运行时
+- 安装依赖：`pip install -r requirements.txt`
+- 运行源码：`python launcher.py`（或 `python -m autotrigger.main`）
+- 运行测试：`python -m unittest discover -s tests`；UI 自动化：`python tools/ui_harness.py`
+- 打包：
+
+```bash
+pip install -r requirements-dev.txt
+python -m PyInstaller --noconfirm AutoTrigger.spec
+python -m PyInstaller --noconfirm AutoTriggerCLI.spec
+```
+
+更详细的步骤见 [`BUILDING.md`](BUILDING.md)。欢迎 Issue / PR。
+
+---
+
 ## 许可与第三方组件
 
-- **本软件免费提供使用**，允许免费使用与原样传播。完整条款见 [`LICENSE`](LICENSE)。
-- 本软件包含的开源组件（pynput、pywebview、pywin32、pythonnet、
-  json5 等）受其各自许可证约束，版权与条款详见
+- **本软件以 [GNU General Public License v3.0](LICENSE)（GPL-3.0）发布**，源码见本仓库。
+  你可以自由使用、修改、再分发（包括商用），但再分发时须遵守 GPL-3.0
+  （提供对应源码并保留同一许可）。
+- 本软件包含的第三方开源组件（pynput、pywebview、pywin32、pythonnet、json5 等）
+  受其各自许可证约束，版权与条款详见
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+- v1.1.0 及之后的版本以 GPL-3.0 发布；v1.0.0 仍按当时的专有免费许可分发。
 
 ---
 

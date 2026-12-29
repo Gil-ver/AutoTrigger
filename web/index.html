@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTrigger</title>
+<script src="boot.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 自定义标题栏 ============ -->
+<header class="titlebar" id="app-titlebar">
+  <div class="tb-brand">
+    <span class="tb-logo" data-icon="logo"></span>
+    <span class="tb-name">AUTOTRIGGER</span>
+  </div>
+  <div class="tb-win">
+    <button class="tb-btn" id="btn-min"><span data-icon="minus"></span></button>
+    <button class="tb-btn tb-close" id="btn-close"><span data-icon="x"></span></button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- ============ 左侧图标竖栏 ============ -->
+  <nav class="rail">
+    <div class="rail-btn rail-status" id="rail-status" data-tip="状态：就绪">
+      <span class="rail-status-dot" id="rail-status-dot"></span>
+      <span class="rail-status-label" id="rail-status-label">就绪</span>
+    </div>
+    <button class="rail-btn" id="rail-batch-seq" data-tip="顺序运行勾选的功能&#10;Run Checked in Order"><span data-icon="listOrdered"></span></button>
+    <button class="rail-btn" id="rail-batch-rand" data-tip="随机运行勾选的功能&#10;Run Checked Randomly"><span data-icon="shuffle"></span></button>
+    <button class="rail-btn" id="rail-batch-loop" data-tip="循环运行勾选的功能&#10;Run Checked in Loop"><span data-icon="loop"></span></button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" id="rail-settings" data-tip="设置&#10;Settings"><span data-icon="gear"></span></button>
+  </nav>
+
+  <!-- ============ 命令栏 ============ -->
+  <div class="cmdbar">
+    <div class="cmd-group">
+      <label class="cmd-label">项目</label>
+      <div class="select rog-select" id="project-select">
+        <span class="select-value" id="project-name">未选择</span>
+        <span data-icon="chevron-down"></span>
+        <div class="select-menu" id="project-menu"></div>
+      </div>
+      <button class="btn btn-ghost btn-icononly" id="btn-add-project" data-tip="新建项目&#10;New Project"><span data-icon="plus"></span></button>
+      <button class="btn btn-ghost" id="btn-manage-projects" data-tip="管理项目&#10;Manage Projects">管理</button>
+    </div>
+
+    <div class="cmd-group cmd-status" id="run-status">
+      <span class="status-step mono" id="status-step"></span>
+      <span class="status-time mono" id="status-time"></span>
+      <button class="btn btn-ghost" id="btn-stealth" data-tip="摸鱼模式&#10;Stealth Mode"><span class="btn-emoji">🐟</span>摸鱼</button>
+      <button class="btn btn-ghost" id="btn-interval" data-tip="按间隔重复运行&#10;Run at Intervals"><span data-icon="repeat"></span>间隔运行</button>
+      <button class="btn btn-run" id="btn-run" data-tip="运行当前功能&#10;Run Current Function"><span data-icon="play"></span>运行</button>
+      <button class="btn btn-pause" id="btn-pause" data-tip="暂停 / 继续（F9）&#10;Pause / Resume" hidden><span data-icon="pause"></span><span id="btn-pause-label">暂停</span></button>
+      <button class="btn btn-stop" id="btn-stop" data-tip="停止运行（F10）&#10;Stop Running" hidden><span data-icon="stop"></span>停止</button>
+    </div>
+  </div>
+
+  <!-- ============ 三栏主区 ============ -->
+  <main class="main">
+
+    <!-- 左：功能列表 -->
+    <section class="panel panel-flows">
+      <div class="panel-head">
+        <span class="panel-title">功能</span>
+        <span class="panel-en">FUNCTIONS</span>
+        <div class="head-spacer"></div>
+        <button class="icon-btn" id="btn-add-flow" data-tip="新建功能&#10;New Function"><span data-icon="plus"></span></button>
+      </div>
+      <div class="panel-body" id="flow-list"></div>
+    </section>
+
+    <!-- 中：流程画布 -->
+    <section class="panel panel-canvas">
+      <div class="panel-head">
+        <span class="panel-title">流程</span>
+        <span class="panel-en" id="canvas-flow-name">FLOW</span>
+        <div class="head-spacer"></div>
+        <button class="btn btn-mini" id="btn-add-wait" data-tip="插入等待&#10;Insert Wait"><span data-icon="timer"></span>插入等待</button>
+        <button class="btn btn-mini btn-record" id="btn-record" data-tip="录制操作&#10;Record"><span data-icon="record"></span>录制</button>
+        <button class="btn btn-mini btn-accent" id="btn-save-flow" data-tip="保存流程&#10;Save"><span data-icon="save"></span>保存</button>
+      </div>
+      <div class="canvas" id="canvas">
+        <div class="canvas-empty" id="canvas-empty">
+          <span data-icon="download"></span>
+          <p>录制或从节点库中拖入节点</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右：节点库 / 属性 / 日志 -->
+    <aside class="right">
+      <section class="panel panel-lib">
+        <div class="panel-head">
+          <span class="panel-title">节点库</span>
+          <span class="panel-en">NODE LIBRARY</span>
+          <div class="head-spacer"></div>
+          <button class="icon-btn" id="btn-lib-add" data-tip="添加空节点&#10;Add Empty Node"><span data-icon="plus"></span></button>
+        </div>
+        <div class="panel-body lib-body" id="node-lib"></div>
+      </section>
+
+      <section class="panel panel-props">
+        <div class="panel-head">
+          <span class="panel-title">属性</span>
+          <span class="panel-en">PROPERTIES</span>
+          <div class="head-spacer"></div>
+          <button class="icon-btn" id="btn-preview-pos" data-tip="预览位置&#10;Preview Position" hidden><span data-icon="eye"></span></button>
+          <span class="tip-wrap" data-tip="重新拾取&#10;Re-Pick">
+            <button class="icon-btn" id="btn-pick" disabled><span data-icon="crosshair"></span></button>
+          </span>
+        </div>
+        <div class="panel-body props-body" id="props">
+          <div class="props-hint">选择节点以编辑属性</div>
+        </div>
+      </section>
+
+      <section class="panel panel-log">
+        <div class="panel-head">
+          <span class="panel-title">日志</span>
+          <span class="panel-en">LOG</span>
+          <div class="head-spacer"></div>
+          <button class="icon-btn" id="btn-copy-log" data-tip="复制日志&#10;Copy Log"><span data-icon="copy"></span></button>
+          <button class="icon-btn" id="btn-clear-log" data-tip="清空日志&#10;Clear Log"><span data-icon="trash"></span></button>
+        </div>
+        <div class="log mono" id="log"></div>
+      </section>
+    </aside>
+
+  </main>
+</div>
+
+<!-- ============ 项目管理弹窗 ============ -->
+<div class="modal-overlay" id="projects-modal" hidden>
+  <div class="modal modal-projects">
+    <div class="modal-head">
+      <span class="modal-title">管理</span>
+      <span class="modal-en">MANAGE</span>
+      <button class="icon-btn modal-close" id="btn-projects-close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="pm-toolbar">
+        <span class="pm-toolbar-title">项目列表</span>
+        <button class="btn btn-mini" id="pm-add" data-tip="新建项目&#10;New Project"><span data-icon="plus"></span>添加</button>
+      </div>
+      <div class="pm-list" id="pm-list"></div>
+      <div class="pm-empty" id="pm-empty" hidden>还没有项目，点击右上角「添加」新建。</div>
+      <div class="pm-actions">
+        <span class="tip-wrap" data-tip="合并勾选的项目&#10;Merge Checked">
+          <button class="btn" id="pm-merge" disabled><span data-icon="shuffle"></span>合并</button>
+        </span>
+        <span class="tip-wrap" data-tip="导出勾选的方案&#10;Export Checked">
+          <button class="btn" id="pm-export" disabled><span data-icon="download"></span>导出</button>
+        </span>
+        <button class="btn" id="pm-import" data-tip="导入方案&#10;Import Scheme"><span data-icon="upload"></span>导入</button>
+        <button class="btn btn-ghost" id="pm-done" data-tip="完成&#10;Done">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 设置弹窗 ============ -->
+<div class="modal-overlay" id="settings-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">设置</span>
+      <span class="modal-en">SETTINGS</span>
+      <button class="icon-btn modal-close" id="btn-settings-close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>外观主题</span>
+          <span class="setting-en">THEME</span>
+        </div>
+        <div class="seg" id="theme-seg">
+          <button class="seg-btn" data-theme="light">浅色</button>
+          <button class="seg-btn" data-theme="dark">深色</button>
+          <button class="seg-btn" data-theme="auto">跟随系统</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>界面比例</span>
+          <span class="setting-en">UI SCALE</span>
+        </div>
+        <div class="seg" id="uiscale-seg">
+          <button class="seg-btn" data-uiscale="auto">自动</button>
+          <button class="seg-btn" data-uiscale="1">100%</button>
+          <button class="seg-btn" data-uiscale="0.9">90%</button>
+          <button class="seg-btn" data-uiscale="0.7">70%</button>
+          <button class="seg-btn" data-uiscale="0.55">55%</button>
+          <button class="seg-btn" data-uiscale="0.45">45%</button>
+          <button class="seg-btn" data-uiscale="0.35">35%</button>
+        </div>
+        <div class="setting-hint">按屏幕分辨率自动配档，也可手动固定；切换即时生效。</div>
+      </div>
+      <div class="setting-tray">
+        <label class="tray-check">
+          <input type="checkbox" id="min-to-tray" checked>
+          <span class="tc-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span class="tc-text">关闭程序时，缩小到托盘。</span>
+        </label>
+        <div class="setting-hint">取消勾选后，点右上角 × 将直接退出程序。</div>
+      </div>
+      <div class="setting-tray">
+        <label class="tray-check">
+          <input type="checkbox" id="allow-cli-control">
+          <span class="tc-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span class="tc-text">允许外部程序控制（CLI 服务）。</span>
+        </label>
+        <div class="setting-hint">开启后 AutoTrigger 会监听本机 127.0.0.1（带令牌）；同目录的 AutoTriggerCLI.exe 才能连上。默认关闭，随程序自动启动。</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>版本</span>
+          <span class="setting-en">VERSION</span>
+        </div>
+        <div class="ver-line">
+          <span>软件版本：<b class="ver-num" id="ver-current">1.0.0</b></span>
+          <span class="ver-sep">|</span>
+          <span>最新版本：<b class="ver-num" id="ver-latest">未知</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 间隔运行弹窗 ============ -->
+<div class="modal-overlay" id="interval-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">间隔运行</span>
+      <span class="modal-en">INTERVAL RUN</span>
+      <button class="icon-btn modal-close" id="btn-interval-close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body modal-form">
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>计时方式</span>
+          <span class="setting-en">TIMING</span>
+        </div>
+        <div class="seg" id="interval-mode-seg">
+          <button class="seg-btn" data-imode="start">从点击运行开始</button>
+          <button class="seg-btn" data-imode="end">单次运行结束开始</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>间隔时间</span>
+          <span class="setting-en">INTERVAL</span>
+        </div>
+        <div class="hms">
+          <div class="hms-item"><input type="number" id="iv-h" min="0" max="99" value="0"><span>时</span></div>
+          <div class="hms-item"><input type="number" id="iv-m" min="0" max="59" value="10"><span>分</span></div>
+          <div class="hms-item"><input type="number" id="iv-s" min="0" max="59" value="0"><span>秒</span></div>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>随机增加</span>
+          <span class="setting-en">RANDOM +</span>
+        </div>
+        <div class="hms">
+          <div class="hms-item"><input type="number" id="iv-js" min="0" max="3600" value="0"><span>秒</span></div>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>循环次数</span>
+          <span class="setting-en">ROUNDS</span>
+        </div>
+        <div class="loop-rounds-input">
+          <div class="num-wrap" id="iv-rounds-wrap">
+            <input type="text" id="iv-rounds" inputmode="numeric" value="∞" autocomplete="off" spellcheck="false">
+            <div class="num-step">
+              <button type="button" class="num-up" tabindex="-1" aria-label="增加"></button>
+              <button type="button" class="num-dn" tabindex="-1" aria-label="减少"></button>
+            </div>
+          </div>
+          <span>次</span>
+        </div>
+      </div>
+      <button class="btn btn-accent btn-block" id="btn-interval-start"><span data-icon="repeat"></span>开始间隔运行</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 循环运行弹窗 ============ -->
+<div class="modal-overlay" id="loop-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">循环运行</span>
+      <span class="modal-en">LOOP RUN</span>
+      <button class="icon-btn modal-close" id="btn-loop-close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body modal-form">
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>停止条件</span>
+          <span class="setting-en">STOP WHEN</span>
+        </div>
+        <div class="seg" id="loop-stop-seg">
+          <button class="seg-btn" data-lstop="rounds">按循环轮数</button>
+          <button class="seg-btn" data-lstop="time">按持续时间</button>
+        </div>
+      </div>
+
+      <div class="setting-row" id="loop-rounds-row">
+        <div class="setting-label">
+          <span>循环轮数</span>
+          <span class="setting-en">ROUNDS</span>
+        </div>
+        <div class="loop-rounds-input">
+          <input type="number" id="lp-rounds" min="1" max="999999" value="10">
+          <span>轮</span>
+        </div>
+      </div>
+
+      <div class="setting-row" id="loop-time-row" hidden>
+        <div class="setting-label">
+          <span>持续时间</span>
+          <span class="setting-en">DURATION</span>
+        </div>
+        <div class="hms">
+          <div class="hms-item"><input type="number" id="lp-h" min="0" max="99" value="0"><span>时</span></div>
+          <div class="hms-item"><input type="number" id="lp-m" min="0" max="59" value="30"><span>分</span></div>
+          <div class="hms-item"><input type="number" id="lp-s" min="0" max="59" value="0"><span>秒</span></div>
+        </div>
+        <div class="setting-hint">时间到后会把当前这一轮跑完，再结束循环。</div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>每轮顺序</span>
+          <span class="setting-en">ORDER</span>
+        </div>
+        <div class="seg" id="loop-order-seg">
+          <button class="seg-btn" data-lorder="sequence">顺序</button>
+          <button class="seg-btn" data-lorder="random">随机</button>
+        </div>
+      </div>
+
+      <button class="btn btn-accent btn-block" id="btn-loop-start"><span data-icon="loop"></span>开始循环运行</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 录制前置确认弹窗（替换已有内容） ============ -->
+<div class="modal-overlay" id="record-confirm-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">替换录制内容</span>
+      <span class="modal-en">REPLACE STEPS</span>
+      <button class="icon-btn modal-close" id="btn-record-confirm-close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-msg" id="record-confirm-msg"></div>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="btn-record-confirm-cancel">取消</button>
+        <button class="btn btn-accent" id="btn-record-confirm-ok"><span data-icon="record"></span>继续录制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 通用确认弹窗 ============ -->
+<div class="modal-overlay" id="confirm-modal" hidden>
+  <div class="modal modal-confirm">
+    <div class="modal-head">
+      <span class="modal-title" id="confirm-title">确认</span>
+      <span class="modal-en" id="confirm-en">CONFIRM</span>
+      <button class="icon-btn modal-close" id="btn-confirm-close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-msg" id="confirm-msg"></div>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="btn-confirm-cancel">取消</button>
+        <button class="btn btn-danger" id="btn-confirm-ok"><span data-icon="trash"></span>确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 轻提示 -->
+<div class="toast" id="toast"></div>
+
+<!-- 悬浮提示（替代原生 title：即时、可样式化、禁用态也生效） -->
+<div class="tip" id="tip" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

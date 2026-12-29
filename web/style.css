@@ -1,0 +1,1244 @@
+/* ============================================================
+   AutoTrigger — ROG Armoury Crate 风格
+   近黑底 + 碳纤维纹理 + 切角面板 + 青色辉光 + 刻度进度条
+   ============================================================ */
+
+/* ============================================================
+   主题变量
+   - :root 与 html[data-theme="dark"]：深色（默认，保持原 ROG 效果）
+   - html[data-theme="light"]：浅色
+   - html[data-theme="auto"]：跟随系统（prefers-color-scheme）
+   ============================================================ */
+:root,
+html[data-theme="dark"] {
+  --bg:        #050608;
+  --panel:     #0B0E14;
+  --panel-2:   #0E1219;
+  --panel-3:   #121722;
+  --line:      #1B2230;
+  --line-2:    #263042;
+  --text:      #E8ECF3;
+  --text-2:    #9AA4B4;
+  --text-3:    #5C6573;
+  --accent:    #4CC2FF;
+  --accent-2:  #1E6FFF;
+  --accent-3:  #45E0FF;
+  /* 标题栏专用渐变（#64 用户指定：CSS 90deg 再顺时针 30deg = 120deg）。
+     ── 与 --grad 刻意分开：--grad 仍是全局 135deg，按钮/进度条/高亮条等 14 处不受影响。
+     ★三处主题块必须同改：缺失主题下 var() 失效 → .tb-name 的文字（color:transparent）
+     会整体消失。 */
+  --tb-grad:   linear-gradient(120deg, #1E6FFF 0%, #45E0FF 100%);
+  --grad:      linear-gradient(135deg, #1E6FFF 0%, #45E0FF 100%);
+  --on-accent: #041018;
+  --danger:    #FF4D5E;
+  --ok:        #35E0A0;
+  --glow:      0 0 12px rgba(76,194,255,.45), 0 0 28px rgba(76,194,255,.18);
+  --titlebar-grad: linear-gradient(180deg, #0C1017, #07090D);
+  --rail-bg:   #080B10;
+  --menu-bg:   #0D121B;
+  --log-bg:    #07090D;
+  --toast-bg:  #0D121B;
+  --hover-bg:  #1A2130;
+  --head-grad: linear-gradient(180deg, rgba(76,194,255,.05), transparent);
+  --carbon:    repeating-linear-gradient(135deg, rgba(255,255,255,.014) 0 2px, transparent 2px 6px);
+  --carbon-soft: repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px);
+  --accent-soft:   rgba(76,194,255,.08);
+  --accent-soft-2: rgba(76,194,255,.1);
+  --accent-border: rgba(76,194,255,.35);
+  --accent-border-2: rgba(76,194,255,.5);
+  --accent-inset:  rgba(76,194,255,.4);
+  --accent-run-grad: linear-gradient(90deg, rgba(30,111,255,.18), rgba(69,224,255,.06));
+  --accent-flow-grad: linear-gradient(90deg, rgba(30,111,255,.14), rgba(69,224,255,.05));
+  --danger-soft: rgba(255,77,94,.15);
+  --danger-glow: 0 0 12px rgba(255,77,94,.4);
+  --ok-line: rgba(53,224,160,.4);
+  --logo-glow: drop-shadow(0 0 6px rgba(44,115,222,.6));
+  --overlay: rgba(0,0,0,.55);
+  --modal-shadow: 0 18px 60px rgba(0,0,0,.6);
+  --radius:    4px;
+  --mono:      "Consolas", "Cascadia Mono", monospace;
+  --sans:      "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+html[data-theme="light"] {
+  --bg:        #F3F5F9;
+  --panel:     #FFFFFF;
+  --panel-2:   #F4F7FC;
+  --panel-3:   #E9EEF6;
+  --line:      #D8DEE8;
+  --line-2:    #C2CBD9;
+  --text:      #18202E;
+  --text-2:    #4A5568;
+  --text-3:    #8A94A6;
+  --accent:    #0B6FE8;
+  --accent-2:  #0B6FE8;
+  --accent-3:  #18B4E6;
+  /* 标题栏专用渐变（#64）：同为 120deg（= 90deg 再顺时针 30deg），只是换成浅色端色。 */
+  --tb-grad:   linear-gradient(120deg, #0B6FE8 0%, #18B4E6 100%);
+  --grad:      linear-gradient(135deg, #0B6FE8 0%, #18B4E6 100%);
+  --on-accent: #FFFFFF;
+  --danger:    #E0334A;
+  --ok:        #0E9F6E;
+  --glow:      0 0 10px rgba(11,111,232,.28), 0 0 22px rgba(11,111,232,.12);
+  --titlebar-grad: linear-gradient(180deg, #FFFFFF, #EEF2F8);
+  --rail-bg:   #EAEFF6;
+  --menu-bg:   #FFFFFF;
+  --log-bg:    #F6F8FC;
+  --toast-bg:  #FFFFFF;
+  --hover-bg:  #E4EAF3;
+  --head-grad: linear-gradient(180deg, rgba(11,111,232,.06), transparent);
+  --carbon:    repeating-linear-gradient(135deg, rgba(20,40,80,.025) 0 2px, transparent 2px 6px);
+  --carbon-soft: repeating-linear-gradient(135deg, rgba(20,40,80,.02) 0 2px, transparent 2px 6px);
+  --accent-soft:   rgba(11,111,232,.08);
+  --accent-soft-2: rgba(11,111,232,.1);
+  --accent-border: rgba(11,111,232,.4);
+  --accent-border-2: rgba(11,111,232,.55);
+  --accent-inset:  rgba(11,111,232,.45);
+  --accent-run-grad: linear-gradient(90deg, rgba(11,111,232,.14), rgba(24,180,230,.06));
+  --accent-flow-grad: linear-gradient(90deg, rgba(11,111,232,.1), rgba(24,180,230,.05));
+  --danger-soft: rgba(224,51,74,.12);
+  --danger-glow: 0 0 10px rgba(224,51,74,.25);
+  --ok-line: rgba(14,159,110,.45);
+  --logo-glow: drop-shadow(0 0 5px rgba(44,115,222,.35));
+  --overlay: rgba(30,40,60,.35);
+  --modal-shadow: 0 18px 50px rgba(30,50,90,.22);
+}
+
+/* 跟随系统：系统为浅色时套用同一套浅色变量 */
+@media (prefers-color-scheme: light) {
+  html[data-theme="auto"] {
+    --bg:        #F3F5F9;
+    --panel:     #FFFFFF;
+    --panel-2:   #F4F7FC;
+    --panel-3:   #E9EEF6;
+    --line:      #D8DEE8;
+    --line-2:    #C2CBD9;
+    --text:      #18202E;
+    --text-2:    #4A5568;
+    --text-3:    #8A94A6;
+    --accent:    #0B6FE8;
+    --accent-2:  #0B6FE8;
+    --accent-3:  #18B4E6;
+    /* 标题栏专用渐变（#64）：同为 120deg，见上方浅色块说明。 */
+    --tb-grad:   linear-gradient(120deg, #0B6FE8 0%, #18B4E6 100%);
+    --grad:      linear-gradient(135deg, #0B6FE8 0%, #18B4E6 100%);
+    --on-accent: #FFFFFF;
+    --danger:    #E0334A;
+    --ok:        #0E9F6E;
+    --glow:      0 0 10px rgba(11,111,232,.28), 0 0 22px rgba(11,111,232,.12);
+    --titlebar-grad: linear-gradient(180deg, #FFFFFF, #EEF2F8);
+    --rail-bg:   #EAEFF6;
+    --menu-bg:   #FFFFFF;
+    --log-bg:    #F6F8FC;
+    --toast-bg:  #FFFFFF;
+    --hover-bg:  #E4EAF3;
+    --head-grad: linear-gradient(180deg, rgba(11,111,232,.06), transparent);
+    --carbon:    repeating-linear-gradient(135deg, rgba(20,40,80,.025) 0 2px, transparent 2px 6px);
+    --carbon-soft: repeating-linear-gradient(135deg, rgba(20,40,80,.02) 0 2px, transparent 2px 6px);
+    --accent-soft:   rgba(11,111,232,.08);
+    --accent-soft-2: rgba(11,111,232,.1);
+    --accent-border: rgba(11,111,232,.4);
+    --accent-border-2: rgba(11,111,232,.55);
+    --accent-inset:  rgba(11,111,232,.45);
+    --accent-run-grad: linear-gradient(90deg, rgba(11,111,232,.14), rgba(24,180,230,.06));
+    --accent-flow-grad: linear-gradient(90deg, rgba(11,111,232,.1), rgba(24,180,230,.05));
+    --danger-soft: rgba(224,51,74,.12);
+    --danger-glow: 0 0 10px rgba(224,51,74,.25);
+    --ok-line: rgba(14,159,110,.45);
+    --logo-glow: drop-shadow(0 0 5px rgba(44,115,222,.35));
+    --overlay: rgba(30,40,60,.35);
+    --modal-shadow: 0 18px 50px rgba(30,50,90,.22);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+/* 图标容器统一为 inline-flex 居中：data-icon 注入的 SVG 默认按基线对齐、
+   下方带行盒留白，会让"图标+文字"按钮里的图标看起来偏上、没和文字居中。
+   改为 flex 居中 + SVG 块级化 + 零行高，彻底消除基线间隙。 */
+[data-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+[data-icon] svg { display: block; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mono { font-family: var(--mono); }
+
+/* ============ 标题栏 ============ */
+.titlebar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--titlebar-grad);
+  border-bottom: 1px solid var(--line);
+  /* 13.5px：logo 24px 居中后中心落在 x=25.5，与左栏图标中心共一条竖轴
+     （左栏内容宽 52-1边框=51 → 图标 36px 居中 → 中心 25.5）。 */
+  padding-left: 13.5px;
+}
+/* gap 6px（用户 #63 指定）：logo 容器 24 但图形只有 21.1 宽（viewBox 高宽比 0.883），
+   左右各留 1.5px 内空，故「图形右缘→字母左缘」的视觉间距 = 6 + 1.5 + A 侧内嵌 ≈ 7.50。
+   ★这是**有意偏离** #56 原值（10px，对应视觉间距 11.50）的选择，别再当 bug 改回去。
+   #57~#60 的 9px/6px 是在同时改了字号/字重的前提下试的，已整体作废（见 #61）。 */
+.tb-brand { display: flex; align-items: center; gap: 6px; }
+.tb-logo {
+  /* 24px 容器：字形随容器等比放大到 21.1×24，左右各余 1.17px（#56 与左栏图标共竖轴）。
+     颜色 = 标题文字渐变的最右端色（--accent-3 = --grad 的 100% 端点：深色 #45E0FF /
+     浅色 #18B4E6）。#64 起填充改成与标题文字同款的 120deg 渐变
+     （见下方 url(#tbgLogo) 规则），stop 端色取 --accent-2 / --accent-3。 */
+  width: 24px; height: 24px; display: inline-flex; color: var(--accent-3);
+  filter: var(--logo-glow);
+}
+.tb-logo svg { width: 100%; height: 100%; }
+/* 渐变填充（#64 恢复——用户指定 120deg = CSS 90deg 再顺时针 30deg）：
+   SVG 自带 <linearGradient id="tbgLogo" gradientUnits="userSpaceOnUse"
+   x1="-42.97" y1="74.42" x2="400.42" y2="330.41">（viewBox 357.45×404.83 上的
+   120deg 等价轴），属性 stop-color #1E6FFF→#45E0FF 只是兜底；真正的颜色由下面
+   两条 stop-color 取主题变量 → 深浅主题自动跟随、零新增颜色常量。
+   ★改角度要三处同时改：app.js 的 ICONS.logo 轴 + 本文件 --tb-grad（文字）+ 上面的轴注释。 */
+.tb-logo svg g { fill: url(#tbgLogo); }   /* 覆盖 <g fill="currentColor"> 的继承色 */
+.tb-logo #tbgLogo stop:nth-child(1) { stop-color: var(--accent-2); }
+.tb-logo #tbgLogo stop:nth-child(2) { stop-color: var(--accent-3); }
+/* 万一该 url() 引用失效，会自动回落到 .tb-logo 的 color（= --accent-3），仍是有色字形。 */
+.tb-name {
+  /* 15.6px = 13 × 1.2（跟全局 13px 基准联动）；**不写 font-family** —— 继承 --sans，
+     即静态 "Segoe UI"。它只有 400/700 两档，所以 font-weight: 800 实际渲染为 Bold。
+     （#57~#60 试过 18px / 静态 Semibold / 可变字体 650+700，用户判定都不如这一版，
+      故于 #61 整体回退到本状态。）
+     ★将来若还想调字重/字面：Segoe UI 的**可变**家族叫 "Segoe UI Variable Small /
+     Text / Display"，**没有** "Segoe UI Variable" 这个名字 —— 写错不报错、会静默
+     回退到静态家族。完整取证（canvas 宽度对照法）见 PROJECT_SUMMARY #60。
+     ── 渐变：#64 起改用 --tb-grad（120deg = 90deg 再顺时针 30deg），与右下角 logo 的
+     <linearGradient id="tbgLogo"> 同角度、同端色；全局 --grad 仍是 135deg（UI 用）。 */
+  font-weight: 800; font-size: 15.6px; letter-spacing: 0.5px;
+  background: var(--tb-grad, var(--grad)); -webkit-background-clip: text;
+  background-clip: text; color: transparent;
+}
+.tb-sub { color: var(--text-3); font-size: 11px; letter-spacing: 1px; }
+
+.tb-win { display: flex; height: 100%; }
+.tb-btn {
+  width: 46px; height: 100%; border: none; background: transparent;
+  color: var(--text-2); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.tb-btn svg { width: 13px; height: 13px; }
+.tb-btn:hover { background: var(--hover-bg); color: var(--text); }
+.tb-close:hover { background: var(--danger); color: #fff; }
+
+/* ============ 整体布局 ============ */
+.shell {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  grid-template-rows: 52px 1fr;
+  grid-template-areas: "rail cmd" "rail main";
+  height: calc(100vh - 40px);
+}
+
+/* ============ 左侧竖栏 ============ */
+.rail {
+  grid-area: rail;
+  background: var(--rail-bg);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px 0; gap: 6px;
+}
+.rail-btn {
+  width: 36px; height: 36px; border-radius: var(--radius);
+  border: 1px solid transparent; background: transparent;
+  color: var(--text-3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.rail-btn svg { width: 18px; height: 18px; }
+.rail-btn:hover { color: var(--accent); border-color: var(--line-2); }
+.rail-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  box-shadow: var(--glow);
+}
+.rail-btn.active::before {
+  content: ""; position: absolute; left: -8px; top: 6px; bottom: 6px;
+  width: 3px; background: var(--grad);
+  box-shadow: 0 0 8px var(--accent);
+}
+.rail-sep { width: 22px; height: 1px; background: var(--line); margin: 4px 0; }
+.rail-spacer { flex: 1; }
+
+/* 竖栏顶部状态灯（上灯 + 下状态名，整体不超出图标格） */
+.rail-status {
+  cursor: default;
+  flex-direction: column; gap: 3px;
+}
+.rail-status:hover { color: var(--text-3); border-color: transparent; background: transparent; }
+.rail-status-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--ok); box-shadow: 0 0 7px var(--ok);
+  transition: background .2s, box-shadow .2s;
+}
+.rail-status-label {
+  font-size: 9px; line-height: 1; color: var(--text-3);
+  white-space: nowrap; pointer-events: none;
+}
+.rail-status.running .rail-status-dot {
+  background: var(--accent); box-shadow: 0 0 9px var(--accent);
+  animation: pulse 1s infinite;
+}
+.rail-status.running .rail-status-label { color: var(--accent); }
+.rail-status.error .rail-status-dot {
+  background: var(--danger); box-shadow: 0 0 9px var(--danger);
+}
+.rail-status.error .rail-status-label { color: var(--danger); }
+
+
+/* ============ 命令栏 ============ */
+.cmdbar {
+  grid-area: cmd;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  background-image: var(--carbon-soft);
+}
+.cmd-group { display: flex; align-items: center; gap: 10px; }
+/* 命令栏「项目」标签：与面板标题同字号/字重/字距 */
+.cmd-label { color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+
+.select {
+  position: relative;
+  min-width: 170px; height: 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 10px;
+  cursor: pointer; color: var(--text);
+}
+/* 切角背景放在 ::before，避免 clip-path 裁掉向下溢出的下拉菜单 */
+.select::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: var(--panel-3);
+  border: 1px solid var(--line-2);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.select:hover::before { border-color: var(--accent); }
+.select > * { position: relative; z-index: 1; }
+.select svg { width: 14px; height: 14px; color: var(--accent); }
+.select-value { font-weight: 600; }
+.select-menu {
+  display: none; position: absolute; top: 36px; left: 0; right: 0;
+  background: var(--menu-bg); border: 1px solid var(--line-2);
+  z-index: 50; max-height: 280px; overflow-y: auto;
+  box-shadow: var(--modal-shadow);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.select.open .select-menu { display: block; }
+.select-item {
+  padding: 8px 12px; cursor: pointer; color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+}
+.select-item:hover { background: var(--accent-soft-2); color: var(--accent); }
+.select-item.active { color: var(--accent); }
+
+/* 按钮 */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 14px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-3);
+  color: var(--text); font-family: var(--sans); font-size: 12px;
+  font-weight: 600; cursor: pointer; border-radius: var(--radius);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+/* 切角(clip-path)控件上的浏览器默认焦点圈会被裁掉右上/左下两角，
+   只在左上/右下留下两段白色残角 → 统一去掉 UA 焦点圈（桌面鼠标应用，无需 Tab 提示）。 */
+.btn:focus, .seg-btn:focus, .key-chip:focus, .num-step button:focus { outline: none; }
+.btn svg { width: 14px; height: 14px; }
+.btn-emoji { font-size: 15px; line-height: 1; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost { background: transparent; }
+.btn-accent { background: var(--grad); border: 1px solid transparent; color: var(--on-accent); font-weight: 700; }
+.btn-accent:hover { color: var(--on-accent); box-shadow: var(--glow); }
+.btn-run { background: var(--grad); border: none; color: var(--on-accent); font-weight: 700; }
+.btn-run:hover { color: var(--on-accent); box-shadow: var(--glow); }
+.btn-stop { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn-stop:hover { background: var(--danger-soft); box-shadow: var(--danger-glow); }
+/* 暂停/继续：运行中显示；.paused = 当前已暂停（按钮变高亮，提示"点它可继续"） */
+.btn-pause { background: transparent; border-color: var(--accent); color: var(--accent); }
+.btn-pause:hover { background: var(--accent-soft); box-shadow: var(--glow); }
+.btn-pause.paused { background: var(--grad); border-color: transparent; color: var(--on-accent); font-weight: 700; }
+.btn-pause.paused:hover { color: var(--on-accent); box-shadow: var(--glow); }
+.btn-mini { height: 26px; padding: 0 10px; font-size: 11px; }
+.btn-block { width: 100%; justify-content: center; }
+/* 仅图标的幽灵按钮：与文字按钮同款边框/底色，只收窄左右内边距（更瘦） */
+.btn-icononly { padding: 0 10px; }
+.btn-icononly svg { width: 14px; height: 14px; }
+.icon-btn {
+  width: 26px; height: 26px; border: none; background: transparent;
+  color: var(--text-3); cursor: pointer; border-radius: var(--radius);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn svg { width: 15px; height: 15px; }
+.icon-btn:hover { color: var(--accent); background: var(--accent-soft); }
+.icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+.icon-btn:disabled:hover { color: var(--text-3); background: transparent; }
+
+/* 运行状态（状态灯在左侧竖栏顶部；此处保留步骤文字/计时，进度条已移除） */
+.cmd-status { gap: 10px; }
+@keyframes pulse { 50% { opacity: .35; } }
+.status-step { color: var(--accent); font-size: 12px; min-width: 70px; }
+.status-time { color: var(--text-3); font-size: 12px; min-width: 90px; text-align: right; }
+
+/* ============ 三栏主区 ============ */
+.main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: 240px 1fr 300px;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+.right { display: grid; grid-template-rows: minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr); gap: 10px; overflow: hidden; }
+
+/* 面板：切角 + 碳纤纹 + 右上角青折角 */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  background-image: var(--carbon);
+}
+.panel::after {
+  content: ""; position: absolute; top: 0; right: 0;
+  width: 14px; height: 14px;
+  background: linear-gradient(225deg, var(--accent) 0 50%, transparent 50%);
+  opacity: .9; z-index: 2;
+}
+
+/* ============ 左：功能列表 ============ */
+.flow-item {
+  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; margin-bottom: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  cursor: grab; color: var(--text-2);
+}
+.flow-item:active { cursor: grabbing; }
+.flow-item:hover { border-color: var(--line-2); color: var(--text); }
+.flow-item.dragging { opacity: .35; }
+.flow-item.active {
+  border-color: var(--accent-border-2);
+  background: var(--accent-flow-grad);
+  color: var(--text);
+}
+.flow-item.active::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--grad); box-shadow: 0 0 8px var(--accent);
+}
+.flow-item .fi-name { flex: 1; font-weight: 600; font-size: 12px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 勾选框（批量运行） */
+.flow-item .fi-check {
+  position: relative; width: 18px; height: 18px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); cursor: pointer; color: transparent;
+}
+.flow-item .fi-check input {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0;
+}
+.flow-item .fi-check svg { width: 12px; height: 12px; pointer-events: none; }
+.flow-item .fi-check:has(input:checked) {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-soft);
+}
+.flow-item .fi-copy {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+  align-items: center; justify-content: center;
+}
+.flow-item .fi-copy svg { width: 13px; height: 13px; }
+.flow-item:hover .fi-copy,
+.flow-item:has(.inline-rename) .fi-copy { display: inline-flex; }
+.flow-item .fi-copy:hover { color: var(--accent); }
+.flow-item .fi-rename {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px;
+}
+.flow-item .fi-rename svg { width: 13px; height: 13px; }
+.flow-item:hover .fi-rename,
+.flow-item:has(.inline-rename) .fi-rename { display: inline-flex; }
+.flow-item .fi-rename:hover { color: var(--accent); }
+.flow-item .fi-del {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px;
+}
+.flow-item .fi-del svg { width: 13px; height: 13px; }
+.flow-item:hover .fi-del,
+.flow-item:has(.inline-rename) .fi-del { display: inline-flex; }
+.flow-item .fi-del:hover { color: var(--danger); }
+.flow-item.running { border-color: var(--accent); box-shadow: var(--glow); }
+
+/* 功能列表拖拽插入条 */
+.flow-insert-marker {
+  height: 0; overflow: hidden; flex: none;
+  position: relative; transition: height .15s ease;
+}
+.flow-insert-marker::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; transform: translateY(-50%);
+  background: var(--grad); box-shadow: var(--glow);
+}
+
+/* ============ 中：流程画布 ============ */
+.canvas {
+  flex: 1; overflow-y: auto; padding: 18px 24px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.canvas-empty {
+  margin: auto; text-align: center; color: var(--text-3);
+  border: 1px dashed var(--line-2); padding: 40px 30px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.canvas-empty svg { width: 34px; height: 34px; color: var(--accent); opacity: .6; margin-bottom: 10px; }
+.canvas-empty p { font-size: 12px; }
+
+.step-card {
+  position: relative;
+  width: 100%; max-width: 460px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  cursor: grab;
+}
+.step-card:active { cursor: grabbing; }
+.step-card:hover { border-color: var(--accent); }
+.step-card.dragging { opacity: .35; }
+.step-card.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-inset); }
+.step-card.running {
+  border-color: var(--accent);
+  background: var(--accent-run-grad);
+  box-shadow: var(--glow);
+}
+.step-card.running::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: var(--grad); animation: scan 1.2s linear infinite;
+}
+@keyframes scan { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+.step-card.done { border-color: var(--ok-line); }
+
+.step-num {
+  width: 26px; height: 26px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  border: 1px solid var(--line-2); color: var(--text-2);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+.step-card.running .step-num { background: var(--grad); color: var(--on-accent); border: none; }
+.step-card.done .step-num { border-color: var(--ok); color: var(--ok); }
+.step-thumb {
+  width: 40px; height: 40px; flex: none; object-fit: cover;
+  border: 1px solid var(--line-2); background: var(--panel-3);
+}
+.step-thumb.capturable, .lib-node img.capturable { cursor: pointer; }
+.step-thumb.capturable:hover, .lib-node img.capturable:hover { border-color: var(--accent); }
+.step-icon {
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); color: var(--accent); background: var(--panel-3);
+}
+.step-icon svg { width: 18px; height: 18px; }
+.step-info { flex: 1; min-width: 0; }
+.step-name { font-weight: 600; font-size: 13px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.step-meta { font-size: 11px; color: var(--text-3); font-family: var(--mono); margin-top: 2px; }
+.step-actions { display: flex; gap: 2px; opacity: 0; transition: opacity .15s; }
+.step-card:hover .step-actions { opacity: 1; }
+.step-actions button {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; padding: 4px; display: flex;
+}
+.step-actions svg { width: 14px; height: 14px; }
+.step-actions button:hover { color: var(--accent); }
+.step-actions .sa-del:hover { color: var(--danger); }
+/* 每个节点步骤外侧的一行：卡片居中 + 右侧悬浮运行键（兄弟元素，避开 clip-path 裁切） */
+.step-line {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.step-run-ctl {
+  position: absolute;
+  /* 卡片右侧约 30px；窄窗口时贴到画布右缘（留 18px），不越界 */
+  left: min(calc(50% + 260px), calc(100% - 24px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px; height: 30px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  color: var(--accent);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 4px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s, border-color .15s, background .15s;
+}
+.step-run-ctl svg { width: 14px; height: 14px; }
+.step-line:hover .step-run-ctl { opacity: 1; pointer-events: auto; border-color: var(--accent); }
+.step-run-ctl.active { opacity: 1; pointer-events: auto; border-color: var(--accent); }
+.step-run-ctl:hover { background: var(--accent-soft); }
+
+/* 锁链：引用节点库的占位符标记（常显，点击断开为独立节点） */
+.step-link {
+  flex: none; border: none; background: transparent;
+  color: var(--accent); cursor: pointer; padding: 4px;
+  display: inline-flex; align-items: center; opacity: .85;
+}
+.step-link svg { width: 15px; height: 15px; }
+.step-link:hover { color: var(--danger); opacity: 1; }
+
+/* 双击名称内联改名输入框 */
+.inline-rename {
+  flex: 1; min-width: 60px;
+  background: var(--panel-3);
+  border: 1px solid var(--accent);
+  color: var(--text-1);
+  font: inherit; font-size: inherit; font-weight: inherit;
+  padding: 2px 6px; border-radius: 2px; outline: none;
+}
+/* 节点库：名称在 block 容器 .ln-info 内，flex:1 不生效，
+   限定为列宽 100%，防止输入框穿透到右侧复制/重命名/删除图标 */
+.ln-info .inline-rename {
+  width: 100%; flex: none; box-sizing: border-box;
+}
+
+/* 连接线 + 箭头 */
+.connector {
+  width: 2px; height: 26px; position: relative;
+  background: linear-gradient(180deg, var(--line-2), var(--accent));
+  opacity: .6;
+}
+.connector::after {
+  content: ""; position: absolute; bottom: -1px; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--accent);
+}
+.connector.live { opacity: 1; animation: connflow 1s infinite; }
+@keyframes connflow { 50% { opacity: .3; } }
+
+/* 拖拽排序时隐藏静态连接线，只保留动态插入条 */
+.canvas.dragging .connector { display: none; }
+
+/* 等待块：缩成小图标，挂在两个节点卡片交界处的左侧外边（节点间距不变） */
+.wait-junction {
+  position: relative;
+  width: 100%; max-width: 460px;
+  height: 26px; flex: none;   /* 与普通连接线同高，节点间距保持 26px */
+  cursor: grab;
+}
+.wait-junction:active { cursor: grabbing; }
+.wj-line {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px; transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--line-2), var(--accent));
+  opacity: .6;
+}
+.wj-line::after {
+  content: ""; position: absolute; bottom: -1px; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent; border-top-color: var(--accent);
+}
+.wj-chip {
+  position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 20px; padding: 0 6px;
+  background: var(--panel-3); border: 1px solid var(--line-2);
+  color: var(--text-2); font-family: var(--mono); font-size: 10px;
+  cursor: pointer; white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+.wj-chip svg { width: 12px; height: 12px; color: var(--accent); flex: none; }
+.wj-chip:hover { border-color: var(--accent); color: var(--accent); }
+.wait-junction.selected .wj-chip {
+  border-color: var(--accent); color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-inset);
+}
+.wait-junction.running .wj-chip {
+  border-color: var(--accent); color: var(--on-accent);
+  background: var(--grad); box-shadow: var(--glow);
+}
+.wait-junction.running .wj-chip svg { color: var(--on-accent); }
+.wait-junction.done .wj-chip { border-color: var(--ok-line); color: var(--ok); }
+.wj-del {
+  border: none; background: transparent; color: inherit;
+  cursor: pointer; padding: 0; display: none; align-items: center; flex: none;
+}
+.wj-del svg { width: 11px; height: 11px; }
+.wj-chip:hover .wj-del { display: inline-flex; }
+.wj-del:hover { color: var(--danger) !important; }
+/* 拖拽排序时隐藏等待连接线，避免与动态插入条重叠 */
+.canvas.dragging .wj-line { display: none; }
+.wait-junction.dragging { opacity: .35; }
+
+/* 流程头部「保存」按钮：有未保存修改时变红；间距统一走 .panel-head 的 gap。
+   边框保持透明：.btn-accent 用 1px 透明边框只是为了和其它按钮盒模型/高度一致，
+   dirty 态也不显示描边（维持原有外观，仅底色/字色/光晕变化）。 */
+#btn-save-flow.dirty {
+  border-color: transparent;
+  color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: var(--danger-glow);
+}
+
+/* 画布内拖拽插入条：高度过渡撑开，把后续卡片平滑"让位" */
+.insert-marker {
+  width: 100%; max-width: 460px;
+  height: 0; overflow: hidden;
+  position: relative; flex: none;
+  transition: height .15s ease;
+}
+.insert-marker::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; transform: translateY(-50%);
+  background: var(--grad);
+  box-shadow: var(--glow);
+}
+
+/* ============ 右：节点库 ============ */
+.lib-body { display: flex; flex-direction: column; gap: 6px; }
+.lib-body.drag-over { outline: 2px dashed var(--accent); outline-offset: -6px; background: var(--accent-soft); }
+.lib-node {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  cursor: grab;
+}
+.lib-node:hover { border-color: var(--accent); }
+.lib-node:active { cursor: grabbing; }
+.lib-node.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-inset); background: var(--accent-soft); }
+.lib-node img {
+  width: 34px; height: 34px; object-fit: cover; flex: none;
+  border: 1px solid var(--line-2);
+}
+.lib-node .ln-icon {
+  width: 34px; height: 34px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); color: var(--accent); background: var(--panel-3);
+}
+.lib-node .ln-icon svg { width: 16px; height: 16px; }
+.ln-info { flex: 1; min-width: 0; }
+.ln-name { font-size: 12px; font-weight: 600; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.ln-type { font-size: 10px; color: var(--text-3); font-family: var(--mono); }
+.lib-node .ln-copy {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+  align-items: center; justify-content: center;
+}
+.ln-copy svg { width: 13px; height: 13px; }
+.lib-node:hover .ln-copy,
+.lib-node:has(.inline-rename) .ln-copy { display: inline-flex; }
+.ln-copy:hover { color: var(--accent); }
+.lib-node .ln-rename {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+  align-items: center; justify-content: center;
+}
+.ln-rename svg { width: 13px; height: 13px; }
+.lib-node:hover .ln-rename,
+.lib-node:has(.inline-rename) .ln-rename { display: inline-flex; }
+.ln-rename:hover { color: var(--accent); }
+.lib-node .ln-del {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+  align-items: center; justify-content: center;
+}
+.lib-node .ln-del svg { width: 13px; height: 13px; }
+.lib-node:hover .ln-del,
+.lib-node:has(.inline-rename) .ln-del { display: inline-flex; }
+.lib-node .ln-del:hover { color: var(--danger); }
+.lib-empty { color: var(--text-3); font-size: 12px; text-align: center; padding: 20px 8px; }
+/* 节点库内部排序：插入标记线（与功能/项目列表同款） */
+.lib-insert-marker {
+  height: 0; overflow: hidden; flex: none;
+  position: relative; transition: height .15s ease;
+}
+.lib-insert-marker::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; transform: translateY(-50%);
+  background: var(--grad); box-shadow: var(--glow);
+}
+.lib-node.dragging { opacity: .35; }
+
+/* ============ 属性面板 ============ */
+.props-body { padding: 12px; }
+.props-hint { color: var(--text-3); font-size: 12px; text-align: center; padding: 24px 8px; }
+.prop-row { margin-bottom: 12px; }
+.prop-label {
+  display: flex; justify-content: space-between;
+  /* 左侧作用名与右侧解释：按文字基线对齐（视觉底部齐平）；
+     gap 保证宽度被压缩时（开关行的 .prop-label 只剩内容宽、space-between 失效）
+     中英文之间仍有最小 8px 间隙。 */
+  align-items: baseline; gap: 8px;
+  font-size: 11px; color: var(--text-2); margin-bottom: 5px; letter-spacing: .5px;
+}
+.prop-label .pl-en { color: var(--text-3); font-family: var(--mono); font-size: 9px; }
+.prop-range { display: flex; align-items: center; gap: 6px; }
+.prop-range input {
+  width: 100%; height: 28px;
+  background: var(--panel-3); border: 1px solid var(--line-2);
+  color: var(--text); font-family: var(--mono); font-size: 12px;
+  padding: 0 24px 0 8px; border-radius: 0;   /* 右侧留给自建步进条 */
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+.prop-range input:focus { outline: none; border-color: var(--accent); }
+.prop-range span { color: var(--text-3); }
+.prop-switch { display: flex; align-items: center; justify-content: space-between; }
+
+/* ============ 数字输入框：自建步进器 ============
+   原生步进器（input[type=number] 右侧那一小块）由浏览器按「浅色 UA 主题」绘制：
+   深色皮肤上会贴出一块白底方块，且只在聚焦/悬停时才冒出来，与本作风格不搭；
+   Chromium 又不允许重绘它（appearance:none 后连自绘背景都不画）。
+   所以这里彻底隐藏，改用下面 .num-step 自绘的一对上下按钮
+   （由 app.js 的 decorateNumberInputs() 自动包裹生成，全站数字框统一生效）。 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; appearance: none; margin: 0;
+}
+.num-wrap { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+.num-wrap > input { width: 100%; }
+
+/* 步进条：贴输入框内沿，左侧一条分隔线；右上切角必须与所属输入框一致
+   （--cut 由各容器给出，比输入框的切角小 1px —— 这里已内缩 1px 避开边框） */
+.num-step {
+  position: absolute; right: 1px; top: 1px; bottom: 1px; width: 20px;
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--line-2);
+  clip-path: polygon(0 0, calc(100% - var(--cut, 5px)) 0, 100% var(--cut, 5px), 100% 100%, 0 100%);
+  transition: border-color .12s ease;
+}
+.num-step button {
+  flex: 1 1 0; min-height: 0; padding: 0; border: 0; background: transparent;
+  color: var(--text-3); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: color .12s ease, background-color .12s ease;
+}
+.num-step button::before {          /* 纯 CSS 三角，颜色跟随 currentColor */
+  content: ""; width: 0; height: 0;
+  border-left: 4.5px solid transparent; border-right: 4.5px solid transparent;
+}
+.num-step .num-up::before { border-bottom: 6px solid currentColor; }
+.num-step .num-dn::before { border-top: 6px solid currentColor; }
+.num-step button:hover { color: var(--accent); background: var(--accent-soft); }
+.num-step button:active { background: var(--accent-soft-2); }
+.num-wrap:hover .num-step { border-left-color: var(--accent-border); }
+.prop-range .num-step { --cut: 5px; }
+
+/* 键盘节点组合键编辑器 */
+.key-rows { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 4px; }
+#key-add { width: 100%; justify-content: center; gap: 6px; margin-bottom: 2px; }
+.key-row { display: flex; align-items: center; gap: 8px; }
+.key-chip {
+  flex: 1; height: 30px; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--panel-3); border: 1px solid var(--line-2);
+  color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 600;
+  cursor: pointer; padding: 0 10px;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+.key-chip:hover { border-color: var(--accent); color: var(--accent); }
+.key-chip.key-capturing {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-soft);
+  animation: keyPulse 1s ease-in-out infinite;
+}
+/* 空槽：中性虚线占位，不与录入态同高亮；hover 才提示可点 */
+.key-chip.key-empty {
+  border-style: dashed; border-color: var(--line-2);
+  color: var(--text-3); background: transparent; font-weight: 500;
+}
+.key-chip.key-empty:hover { border-color: var(--accent); color: var(--accent); }
+@keyframes keyPulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+.key-del {
+  width: 30px; height: 30px; flex: none; display: inline-flex;
+  align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--line-2); color: var(--text-3); cursor: pointer;
+}
+.key-del svg { width: 13px; height: 13px; }
+.key-del:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+#key-add .key-add-ic { display: inline-flex; }
+#key-add .key-add-ic svg { width: 13px; height: 13px; }
+#key-add.key-capturing { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+#key-add:disabled { opacity: .45; cursor: not-allowed; }
+#key-add:disabled:hover { border-color: var(--line-2); color: var(--text-3); background: transparent; }
+.switch { position: relative; width: 38px; height: 20px; }
+.switch input { display: none; }
+.switch .sl {
+  position: absolute; inset: 0; background: var(--panel-3);
+  border: 1px solid var(--line-2); cursor: pointer;
+}
+.switch .sl::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+  background: var(--text-3); transition: all .15s;
+}
+.switch input:checked + .sl { background: var(--accent-border); border-color: var(--accent); }
+.switch input:checked + .sl::before { left: 20px; background: var(--accent);
+  box-shadow: 0 0 8px var(--accent); }
+
+/* ============ 日志 ============ */
+.log {
+  flex: 1; overflow-y: auto; padding: 10px 12px;
+  font-size: 11px; line-height: 1.7; color: var(--text-2);
+  background: var(--log-bg);
+}
+.log .l-time { color: var(--text-3); }
+.log .l-ok { color: var(--ok); }
+.log .l-err { color: var(--danger); }
+.log .l-accent { color: var(--accent); }
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--toast-bg); border: 1px solid var(--accent);
+  color: var(--text); padding: 10px 20px; font-size: 12px;
+  opacity: 0; pointer-events: none; transition: all .25s; z-index: 1000;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  box-shadow: var(--glow);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err { border-color: var(--danger); box-shadow: var(--danger-glow); }
+
+/* ============ 悬浮提示（替代原生 title） ============
+   原生 title 由 OS 绘制：需指针静止约 0.5s 才弹、禁用态控件完全不弹、
+   且无法设样式（字号/配色/延迟都不可控）。改为页内实现：
+   即时显示、样式可控、禁用态也生效、不依赖系统行为。 */
+.tip {
+  position: fixed; z-index: 2000; pointer-events: none;
+  width: max-content; max-width: 400px; padding: 6px 10px;
+  background: var(--panel-3); border: 1px solid var(--accent);
+  color: var(--text); font-size: 12px; line-height: 1.55;
+  white-space: pre-line;          /* data-tip 里的换行 → 中文一行、英文一行 */
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  box-shadow: var(--glow);
+}
+/* 禁用态按钮不派发鼠标事件，故提示挂在包裹层上（见 #btn-pick） */
+.tip-wrap { display: inline-flex; }
+
+.panel-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--head-grad);
+}
+.panel-title { font-weight: 700; font-size: 13px; letter-spacing: 1px; }
+.panel-en {
+  font-size: 9px; letter-spacing: 2px; color: var(--text-3);
+  font-family: var(--mono);
+}
+.head-spacer { flex: 1; }
+.panel-body { flex: 1; overflow-y: auto; padding: 8px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-2); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ============ 设置弹窗 ============ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--overlay);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(2px);
+}
+/* 高优先级保证 hidden 属性可靠隐藏（display:flex 不会盖过 [hidden]） */
+.modal-overlay[hidden] { display: none; }
+.modal {
+  width: 420px; max-width: calc(100vw - 40px);
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  box-shadow: var(--modal-shadow);
+  position: relative;
+}
+.modal::after {
+  content: ""; position: absolute; top: 0; right: 0;
+  width: 18px; height: 18px;
+  background: linear-gradient(225deg, var(--accent) 0 50%, transparent 50%);
+  opacity: .9; z-index: 2;
+}
+.modal-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--head-grad);
+}
+.modal-title { font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+.modal-en {
+  font-size: 9px; letter-spacing: 2px; color: var(--text-3);
+  font-family: var(--mono);
+}
+.modal-close { margin-left: auto; }
+.modal-body { padding: 18px 16px 22px; }
+/* 弹窗表单：各设置行之间、与底部按钮之间统一拉开间距，避免拥挤 */
+.modal-form { display: flex; flex-direction: column; gap: 20px; }
+.modal-form .btn-block { margin-top: 4px; }
+
+/* 通用确认弹窗 */
+.modal-confirm { width: 360px; }
+.confirm-msg {
+  font-size: 13px; color: var(--text-2); line-height: 1.7;
+  padding: 4px 2px 16px;
+}
+.confirm-msg b { color: var(--text-1); font-weight: 700; }
+.confirm-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.confirm-actions .btn { height: 32px; padding: 0 16px; font-size: 12px; }
+.btn-danger {
+  border: 1px solid var(--danger); color: var(--danger);
+  background: var(--danger-soft);
+}
+.btn-danger:hover { background: var(--danger); color: var(--on-accent); box-shadow: var(--danger-glow); }
+
+/* 设置弹窗：各行统一垂直间距。
+   ★原先 .setting-row 之间没有任何间距（设置弹窗没有 .modal-form 那个 gap），
+     导致「外观主题」与「界面比例」两行标签贴在一起，看着不整齐。
+     这里统一交给 gap 控制，勾选区不再单独加 margin。 */
+#settings-modal .modal-body { display: flex; flex-direction: column; gap: 18px; }
+.setting-hint { font-size: 11px; color: var(--text-3); line-height: 1.5; }
+
+/* 「关闭时缩小到托盘」勾选区（与上方行的间距由前面的 gap 统一控制） */
+.setting-tray { margin-top: 0; }
+.tray-check {
+  display: flex; align-items: center; gap: 9px;
+  cursor: pointer; user-select: none;
+}
+.tray-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tray-check .tc-box {
+  width: 17px; height: 17px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); color: transparent;
+  background: transparent; transition: all .12s ease;
+}
+.tray-check .tc-box svg { width: 12px; height: 12px; }
+.tray-check:hover .tc-box { border-color: var(--accent); }
+.tray-check input:checked + .tc-box {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-soft);
+}
+.tray-check input:focus-visible + .tc-box {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+.tray-check .tc-text { font-size: 12.5px; font-weight: 600; color: var(--text-1); }
+.setting-tray .setting-hint { margin-left: 26px; margin-top: 6px; }
+.setting-row { display: flex; flex-direction: column; gap: 10px; }
+.setting-label {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 12px; color: var(--text-2); letter-spacing: .5px;
+}
+.setting-en {
+  font-size: 9px; letter-spacing: 2px; color: var(--text-3);
+  font-family: var(--mono);
+}
+
+/* 版本信息：一行纯文字（软件版本 | 最新版本） */
+.ver-line {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 13px; color: var(--text-2);
+}
+.ver-sep { color: var(--text-3); }
+.ver-num {
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  color: var(--text-1); letter-spacing: .5px;
+}
+
+/* 分段选择器 */
+.seg {
+  display: flex;
+  border: 1px solid var(--line-2);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  overflow: hidden;
+}
+.seg-btn {
+  flex: 1; height: 34px;
+  border: none;
+  border-right: 1px solid var(--line-2);
+  background: var(--panel-3);
+  color: var(--text-2);
+  font-family: var(--sans); font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.seg-btn:last-child { border-right: none; }
+.seg-btn:hover { color: var(--accent); }
+.seg-btn.active {
+  background: var(--grad);
+  color: var(--on-accent);
+}
+.seg-btn.active:hover { color: var(--on-accent); }
+
+/* ============ 项目管理弹窗（行样式照抄主界面 .flow-item） ============ */
+.modal-projects { width: 480px; }
+.pm-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.pm-toolbar-title { font-size: 11px; color: var(--text-3); letter-spacing: 1px; }
+.pm-list {
+  display: flex; flex-direction: column;
+  /* 固定约 5 个项目行的高度（行 41px×5 + 间距），一开始就是滚动区，
+     超出直接出滚动条，弹窗不再随项目数增高 */
+  height: 229px; overflow-y: auto; padding-right: 4px;
+}
+.pm-row {
+  position: relative;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; margin-bottom: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  cursor: grab; color: var(--text-2);
+  /* 项目名是整行主角：字号放行容器上（14px），名称与内联改名框
+     （.inline-rename 走 font:inherit，继承本行）才会同号——改前 12 vs 13 不一致 */
+  font-size: 14px;
+}
+.pm-row:active { cursor: grabbing; }
+.pm-row:hover { border-color: var(--line-2); color: var(--text); }
+.pm-row.dragging { opacity: .35; }
+.pm-row.active {
+  border-color: var(--accent-border-2);
+  background: var(--accent-flow-grad);
+  color: var(--text);
+}
+.pm-row.active::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--grad); box-shadow: 0 0 8px var(--accent);
+}
+.pm-insert-marker {
+  height: 0; overflow: hidden; flex: none;
+  position: relative; transition: height .15s ease;
+}
+.pm-insert-marker::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 2px; transform: translateY(-50%);
+  background: var(--grad); box-shadow: var(--glow);
+}
+/* 勾选框（批量导出，与 .fi-check 同款） */
+.pm-check {
+  position: relative; width: 18px; height: 18px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); cursor: pointer; color: transparent;
+}
+.pm-check input {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0;
+}
+.pm-check svg { width: 12px; height: 12px; pointer-events: none; }
+.pm-check:has(input:checked) {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-soft);
+}
+.pm-name {
+  /* 字号继承 .pm-row 的 14px（见上），改名输入框才会与显示态同号 */
+  flex: 1; min-width: 0; font-weight: 600;
+  color: inherit;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 复制按钮：默认隐藏，hover 行才出现（在重命名铅笔左侧） */
+.pm-copy {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+  align-items: center; justify-content: center;
+}
+.pm-copy svg { width: 13px; height: 13px; }
+.pm-row:hover .pm-copy,
+.pm-row:has(.inline-rename) .pm-copy { display: inline-flex; }
+.pm-copy:hover { color: var(--accent); }
+/* 重命名铅笔：默认隐藏，hover 行才出现（在删除 ✕ 左侧） */
+.pm-rename {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+}
+.pm-rename svg { width: 13px; height: 13px; }
+.pm-row:hover .pm-rename,
+.pm-row:has(.inline-rename) .pm-rename { display: inline-flex; }
+.pm-rename:hover { color: var(--accent); }
+/* 删除 ✕：默认隐藏，hover 行才出现（与 .fi-del 同款） */
+.pm-del {
+  border: none; background: transparent; color: var(--text-3);
+  cursor: pointer; display: none; padding: 2px; flex: none;
+}
+.pm-del svg { width: 13px; height: 13px; }
+.pm-row:hover .pm-del,
+.pm-row:has(.inline-rename) .pm-del { display: inline-flex; }
+.pm-del:hover { color: var(--danger); }
+.pm-empty { font-size: 12px; color: var(--text-3); text-align: center; padding: 24px 0; }
+.pm-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.pm-actions .btn { height: 32px; padding: 0 16px; font-size: 12px; }
+.pm-actions .btn:disabled { opacity: .35; cursor: not-allowed; }
+.pm-actions .btn:disabled:hover { border-color: var(--line-2); color: var(--text-3); background: transparent; }
+
+/* ============ 录制按钮（红点脉冲） ============ */
+.btn-record { color: var(--text-2); }
+.btn-record svg { color: var(--danger); }
+.btn-record:hover { border-color: var(--danger); color: var(--danger); }
+.btn-record.recording {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: var(--danger-glow);
+}
+.btn-record.recording svg { animation: rec-pulse 1s ease-in-out infinite; }
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.8); }
+}
+
+/* ============ 间隔运行弹窗：时分秒输入 ============ */
+.hms { display: flex; gap: 10px; }
+.hms-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.hms-item input {
+  width: 100%; height: 40px;
+  background: var(--panel-3); border: 1px solid var(--line-2);
+  color: var(--text); font-family: var(--mono); font-size: 18px;
+  text-align: center; padding: 0 26px; border-radius: 0;   /* 左右等宽：数字仍居中，右侧留给步进条 */
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.hms-item input:focus { outline: none; border-color: var(--accent); }
+.hms-item span { font-size: 11px; color: var(--text-3); letter-spacing: 1px; }
+/* 纵向 flex 容器里 flex:1 会竖向拉伸，这里只需要撑满宽度 */
+.hms-item .num-wrap { flex: none; width: 100%; }
+.hms-item .num-step { --cut: 7px; width: 22px; }
+
+/* ============ 循环运行弹窗：轮数输入 ============ */
+.loop-rounds-input {
+  display: flex; align-items: center; gap: 10px;
+}
+.loop-rounds-input input {
+  flex: 1; height: 40px; padding: 0 28px 0 12px;   /* 右侧留给自建步进条 */
+  background: var(--panel-3); border: 1px solid var(--line-2);
+  color: var(--text); font-family: var(--mono); font-size: 15px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+.loop-rounds-input input:focus { outline: none; border-color: var(--accent); }
+.loop-rounds-input span { font-size: 12px; color: var(--text-3); letter-spacing: 1px; flex: none; }
+.loop-rounds-input .num-step { --cut: 7px; width: 22px; }
