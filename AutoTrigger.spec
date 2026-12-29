@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller 配置：单文件、无控制台。构建：python\python\python.exe -m PyInstaller AutoTrigger.spec
+# PyInstaller 配置：单文件、无控制台。构建：python -m PyInstaller AutoTrigger.spec
 import os
 
 from PyInstaller.utils.hooks import collect_all, collect_submodules

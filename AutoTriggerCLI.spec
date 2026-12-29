@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 # AutoTrigger 命令行客户端（控制台 onefile）。
-# 构建：.\python\python\python.exe -m PyInstaller --noconfirm AutoTriggerCLI.spec
+# 构建：python -m PyInstaller --noconfirm AutoTriggerCLI.spec
 import os
 
 a = Analysis(
